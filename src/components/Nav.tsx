@@ -12,7 +12,9 @@ const SECTIONS = [
 ];
 
 const Nav: React.FC = () => (
-  <nav className="sticky top-0 z-40 border-b border-border bg-paper/85 backdrop-blur">
+  /* Opaque, not translucent: content scrolling underneath ghosted through at
+     85%, and a shadowless hairline system has nothing to gain from blur. */
+  <nav className="sticky top-0 z-40 border-b border-border bg-paper">
     <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-6 py-3 lg:px-10">
       <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
         {SECTIONS.map((s) => (

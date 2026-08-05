@@ -10,7 +10,13 @@ interface RateBarProps {
   data: RateDatum[];
   /** Company-wide rate, drawn as a dashed reference so each panel self-anchors. */
   baseline: number;
-  /** Horizontal for long category labels; vertical otherwise. */
+  /**
+   * Horizontal for long category labels; vertical otherwise.
+   *
+   * Give horizontal charts a full-width container. The viewBox reserves a
+   * 168px label gutter, so a half-width column scales the drawing down far
+   * enough to make the labels unreadable.
+   */
   orientation?: "vertical" | "horizontal";
   label: string;
 }

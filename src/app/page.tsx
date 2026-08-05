@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { loadEmployees, ORDER, type Employee } from "@/lib/csv-loader";
 import { summarise, rateBy, splitBy, crosstab, INCOME_BANDS } from "@/lib/attrition";
-import { compact, percent } from "@/lib/format";
+import { compact, count, percent } from "@/lib/format";
 import Nav from "@/components/Nav";
 import Panel from "@/components/Panel";
 import SummaryStats from "@/components/SummaryStats";
@@ -104,7 +104,7 @@ export default function Home() {
             <Panel
               title="Overall Attrition"
               note="All 1,470 records"
-              finding={`${s.left} of ${s.total} employees left — ${percent(
+              finding={`${count(s.left)} of ${count(s.total)} employees left — ${percent(
                 s.rate
               )}. HR practitioners typically treat 4–7% as healthy, so this organisation sits well above a comfortable band.`}
             >
@@ -177,31 +177,33 @@ export default function Home() {
               />
             </Panel>
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <Panel
-                title="By Job Level"
-                note="Entry through executive"
-                finding="Entry-Level staff leave at 26.3%, falling to 4.7% at Senior-Level. Seniority is among the strongest gradients in the data."
-              >
-                <RateBar
-                  data={rateBy(employees, "JobLevel", ORDER.JobLevel)}
-                  baseline={base}
-                  orientation="horizontal"
-                  label="Attrition rate by job level"
-                />
-              </Panel>
-              <Panel
-                title="By Education Field"
-                finding="Human Resources (25.9%), Technical Degree (24.2%) and Marketing (22.0%) backgrounds show the highest attrition."
-              >
-                <RateBar
-                  data={rateBy(employees, "EducationField")}
-                  baseline={base}
-                  orientation="horizontal"
-                  label="Attrition rate by education field"
-                />
-              </Panel>
-            </div>
+            {/* Horizontal bars stay full width. Their viewBox carries a 168px
+                label gutter, so a half-width column scales the whole chart —
+                text included — down to an unreadable size. */}
+            <Panel
+              title="By Job Level"
+              note="Entry through executive"
+              finding="Entry-Level staff leave at 26.3%, falling to 4.7% at Senior-Level. Seniority is among the strongest gradients in the data."
+            >
+              <RateBar
+                data={rateBy(employees, "JobLevel", ORDER.JobLevel)}
+                baseline={base}
+                orientation="horizontal"
+                label="Attrition rate by job level"
+              />
+            </Panel>
+
+            <Panel
+              title="By Education Field"
+              finding="Human Resources (25.9%), Technical Degree (24.2%) and Marketing (22.0%) backgrounds show the highest attrition."
+            >
+              <RateBar
+                data={rateBy(employees, "EducationField")}
+                baseline={base}
+                orientation="horizontal"
+                label="Attrition rate by education field"
+              />
+            </Panel>
 
             <Panel
               title="By Education Level"
@@ -306,7 +308,7 @@ export default function Home() {
 
             <Panel
               title="Job Role by Income Band"
-              note="Cell shows attrition rate %; blank cells have no employees"
+              note="Cell shows attrition rate %; cells under 5 employees stay unlabelled"
               finding="The lowest-paid bands within Laboratory Technician, Sales Representative and Research Scientist carry the heaviest attrition, which is where the role and pay effects compound."
             >
               <Heatmap
